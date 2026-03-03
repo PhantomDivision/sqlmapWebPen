@@ -1,0 +1,182 @@
+All Possible SQL Injection Entry Points
+
+SQL Injection can occur in **ANY user-controlled input**.
+
+
+# 1️⃣ URL Parameters (GET)
+
+Example:
+
+```
+?id=1
+?product=5
+?page=2
+?search=phone
+```
+
+Used in:
+
+* Product view
+* Pagination
+* Filtering
+* Search results
+
+---
+
+# 2️⃣ Form Fields (POST)
+
+Example:
+
+```
+username=
+password=
+email=
+comment=
+feedback=
+```
+
+Common targets:
+
+* Login forms
+* Register forms
+* Change password
+* Contact forms
+
+---
+
+# 3️⃣ Search Boxes 🔍
+
+Most common real-world SQLi.
+
+```
+search=iphone
+q=laptop
+keyword=test
+```
+
+Search features directly interact with database.
+
+---
+
+# 4️⃣ Hidden Fields
+
+Example:
+
+```html
+<input type="hidden" name="role" value="user">
+```
+
+Attackers can modify hidden fields.
+
+---
+
+# 5️⃣ Cookies 
+
+Example:
+
+```
+Cookie: user=admin
+Cookie: role=user
+```
+
+Used in:
+
+* Remember-me functionality
+* Session-based role systems
+* Tracking systems
+
+---
+
+# 6️⃣ HTTP Headers
+
+Some apps log or process headers.
+
+Injectable headers:
+
+```
+User-Agent:
+Referer:
+X-Forwarded-For:
+X-Real-IP:
+Host:
+```
+
+Very common in logging systems.
+
+---
+
+# 7️⃣ HTTP Methods
+
+* GET
+* POST
+* PUT
+* PATCH
+* DELETE
+
+Modern APIs use PUT/PATCH heavily → often overlooked.
+
+---
+
+# 8️⃣ JSON Request Body (APIs)
+
+Example:
+
+```json
+{
+  "id": "1",
+  "username": "admin"
+}
+```
+
+Very common in:
+
+* Mobile apps
+* REST APIs
+* GraphQL
+
+---
+
+# 9️⃣ File Upload Metadata
+
+Sometimes filenames are used in queries:
+
+```
+filename=test.jpg
+```
+
+If inserted into DB unsafely → injectable.
+
+---
+
+# 🔟 Multi-Step / Second Order
+
+Input saved first → executed later.
+
+Example:
+
+* Change profile name to `admin'--`
+* Later used in admin panel query
+
+
+
+If input:
+
+* Goes to database
+* Is concatenated into SQL
+* Is not parameterized
+
+
+
+When testing a target, check:
+
+✔ URL parameters
+✔ POST body
+✔ JSON body
+✔ Cookies
+✔ Headers
+✔ Hidden fields
+✔ API endpoints
+✔ Search features
+✔ Multi-step workflows
+
+

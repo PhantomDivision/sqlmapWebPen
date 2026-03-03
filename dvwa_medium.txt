@@ -1,0 +1,11 @@
+GET /dvwa/vulnerabilities/sqli/?id=1&Submit=Submit HTTP/1.1
+Host: 10.0.2.4
+Accept-Language: en-GB,en;q=0.9
+Upgrade-Insecure-Requests: 1
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+Referer: http://10.0.2.4/dvwa/vulnerabilities/sqli/
+Accept-Encoding: gzip, deflate, br
+Cookie: security=medium; PHPSESSID=1f0d17beaf0cbf90f178f42d313501b8
+Connection: keep-alive
+
